@@ -1,45 +1,42 @@
 # muse-voxel-lyric-reel
 
-Ek Muse skill: koi bhi song do, vertical 9:16 voxel (block-style) 3D lyric
-reel ban jayegi — bade sir wale voxel ladka-ladki, har lyric line par alag
-detailed scene, aur chunky Hinglish lyrics jo gaane ke saath shabd-dar-shabd
-ud kar aate hain.
+A Muse skill that turns any song into a vertical 9:16 voxel (block-style) 3D
+lyric reel — big-head voxel boy and girl characters, a different detailed
+scene for every lyric line, and chunky Hinglish lyrics that fly in
+word-by-word, exactly when each word is sung.
 
-A Muse skill: give it any song and get a vertical 9:16 voxel 3D lyric
-reel — big-head voxel characters, a different detailed scene per lyric line,
-and chunky Hinglish lyrics that fly in word-by-word exactly when sung.
+## Use with Muse
 
-## Muse ke saath use karo / Use with Muse
+1. Place this repository in your Muse skills folder, or give Muse the zip.
+2. Give Muse a song file and ask: "Make a lyric reel with this skill."
+3. Muse extracts the word timing of the lyrics, chooses a scene for each
+   line, checks preview stills, and renders the reel at 1080×1920.
 
-1. Is repo ko apni Muse skills folder me rakho (ya zip download karke do).
-2. Muse ko song file do aur bolo: "is skill se lyric reel bana do".
-3. Muse lyrics ki word-timing nikaalega, har line ke liye scene chunege,
-   preview dikhayega, phir 1080×1920 reel render karega.
+The full instructions are in `SKILL.md` — Muse reads that file and follows it.
 
-Poori hidayat `SKILL.md` me hai — Muse wahi padh kar kaam karta hai.
+## Run manually
 
-## Haath se chalana / Run manually
-
-Chahiye: `node`, `ffmpeg`, `puppeteer-core`, ek Chromium/Chrome.
+Requirements: `node`, `ffmpeg`, `puppeteer-core`, and a Chromium/Chrome.
 
 ```bash
-npm i puppeteer-core   # agar pehle se nahi hai
-# config.json banao (example-config.json dekho), phir:
-python3 scripts/render.py song.mp3 config.json preview --preview   # stills check
+npm i puppeteer-core   # if not already installed
+# Write config.json (see example-config.json), then:
+python3 scripts/render.py song.mp3 config.json preview --preview   # check stills
 python3 scripts/render.py song.mp3 config.json reel.mp4            # full render
 ```
 
-`config.json` me har scene ka `set`, `start` time, aur har shabd ka time
-hota hai. Khaas shabd ke aage `,1` lagane se wo gulabi rang me aata hai.
+`config.json` holds each scene's `set`, its `start` time, and the start time
+of every word. Adding `,1` after a word marks it as the highlighted key
+word, shown in pink.
 
 Built-in scenes: `room`, `park`, `road`, `rain`, `river`, `window`,
 `bridge`, `sunrise`.
 
 ## Files
 
-- `SKILL.md` — Muse ke liye poori hidayat
-- `scripts/render.py` — renderer (preview + full)
-- `assets/index.html` — Three.js scene/character/font code
+- `SKILL.md` — full instructions for Muse
+- `scripts/render.py` — renderer (preview and full render)
+- `assets/index.html` — Three.js scene, character, and font code
 - `assets/capture.js` — headless frame capture
-- `assets/three.module.min.js`, `assets/Baloo2-ExtraBold.ttf` — bundled
-- `example-config.json` — ek asli gaane ki config misaal
+- `assets/three.module.min.js`, `assets/Baloo2-ExtraBold.ttf` — bundled assets
+- `example-config.json` — a real config from an actual song, as an example
